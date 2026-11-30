@@ -111,7 +111,7 @@ body.crOn .top{top:calc(40px + env(safe-area-inset-top));padding-top:10px}
 <div id="sheet" class="sheet" onclick="if(event.target===this)closeSheet()"><div class="in" id="sbody"></div></div>
 <div id="toast" class="toast"></div>
 <script>
-var APPVER = '1.0.202611071030-ws3-fs1103-xz1103-au1103-xzm1103-rf1105h-par1-cs1109-ub1109-nv1109-lg1111';
+var APPVER = '1.0.202611071030-ws3-fs1103-xz1103-au1103-xzm1103-rf1105h-par1-cs1109-ub1109-nv1109-lg1111-ml1130';
 var KEY = 'sk321';
 var SVC = { xz: 'https://xiaozhi-proxy.spch321.workers.dev', tts: 'https://azure-tts.spch321.workers.dev', model: 'claude-sonnet-4-6' };
 var STAGES = [[1, 1, 4, 's1'], [2, 5, 8, 's2'], [3, 9, 12, 's3'], [4, 13, 16, 's4'], [5, 17, 20, 's5'], [6, 21, 24, 's6']];
@@ -149,11 +149,26 @@ if (S.role) audInit();
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast(T('saveFail')); } }
 var I18N = {"zh":{"parLang":"並讀（第二語言）","parNone":"不並讀","parHint":"課程每一句下面會多顯示第二種語言；課程畫面右上角的 ⇄ 可快速切換。","appName":"321慕道生活","tagline":"陪你一步一步認識耶穌，直到受洗、委身，並開始陪伴下一個人","saveFail":"儲存失敗：手機空間可能不足","netErr":"網路連線失敗","reading":"朗讀中","ttsPrep":"正在準備語音…","noTTS":"這台裝置不支援朗讀","xz":"小智","xzBtn":"小智","xzHi":"平安！我是小智，陪你一起認識耶穌。任何問題都可以問我。","xzNote":"小智是 AI 陪伴，不能代替聖靈、真實的屬靈父母與教會。重要的事，請和陪伴你的人一起禱告。","xzQuick":"如果神是愛，為什麼有苦難？|信耶穌就不能拜祖先了嗎？|我怎麼知道神存在？|我做過很糟的事，神會原諒我嗎？|受洗前要準備什麼？","xzOffline":"目前沒有網路，小智暫時陪不了你。別忘了，最好的同伴是聖靈與神的話，你隨時可以向主傾心吐意。","xzFail":"小智暫時連不上線，請稍後再試。你也可以先把這件事帶到主面前禱告。","xzThinking":"小智思考中…","xzNew":"新對話","xzPh":"想問小智甚麼？","send":"送出","upToDate":"已是最新版本","xzLessonQ":"我正在上「{0}」這一課，請用我聽得懂的話幫我更明白，並告訴我今天可以怎樣做。","xzCtx":"【對方正在上的課】週主題：{0}；本課：{1}；經文 {2}：{3}\n本課短講摘要：{4}","xzRecon":"我和一位弟兄姊妹之間有衝突，我想照聖經的方式去和好。請陪我想一想下一步，也提醒我要注意的地方。","tab_today":"今日","tab_course":"課程","tab_one":"彼此","tab_serve":"服事","tab_me":"我的","loading":"載入中…","loadFail":"讀不到課程檔案","retry":"重試","obVerse":"「你們尋求我，若專心尋求我，就必尋見。」（耶29:13）","obMode":"你打算怎樣使用？","obPath":"從哪一條路開始？","obName":"你的稱呼（可留空）","obStart":"開始這段旅程","obPick":"請先選擇使用方式","gMorning":"早安","gDay":"平安","gEve":"晚安","newVer":"已有新版本，點這裡立即更新","heroLine":"活石被建造成為靈宮","progress":"已完成 {0}／{1} 課","t_xz_d":"慕道路上的AI陪伴","foot":"國度321空中團契 · 321學神院慕道陪伴課程\n願一切榮耀歸給耶穌","allDone":"24週旅程走完了！","allDone_d":"一切都是神的恩典。現在，開始陪伴下一個人吧。","choosePath":"選擇路徑","dN":"第{0}課","wkN":"第{0}週","startToday":"開始今天的操練","quick3":"3分鐘","full":"完整","tapAct":"點我看行動","sunday":"主日聚會預備","sunR":"一個啟示：今天神對我說了甚麼？","sunO":"一個順服：這週我要怎樣回應？","sunS":"一個分享：我要把它告訴誰？","see":"看","hear":"聽","think":"想","speak":"講","do":"行","listen":"朗讀","light321":"321光照","writeHere":"寫下你的回應…","askXz":"問小智","myPrayer":"我自己的禱告","quickTitle":"一句話","iWill":"我願意今天去做","reviewQ":"回顧：今天我最想記住、或想對神說的一件事是什麼？","reviewPh":"簡短寫下就好","finish":"完成今天的操練","doneAgain":"已完成 · 再次標記","prev":"上一堂","next":"下一堂","weekInfo":"本週","lvlUp":"你成為「{0}」了！","glory":"「不是我，乃是神的恩與我同在。」一切榮耀歸給耶穌。","amen":"阿們","doneToast":"完成了！願主使這粒種子結果子","weekDoneToast":"這週五課都完成了，記得和陪伴你的人相聚分享","memory":"背誦經文","groupQ":"相聚三問","copyShare":"複製／分享","copied":"已複製","paths":"學習路徑","stageN":"第{0}階段","wRange":"第{0}–{1}週","pathSet":"已切換學習路徑","pathNote":"各路徑共用同一份進度：在任何路徑完成的課，在主課程也算完成。","st1_d":"人生的渴望、神是否存在、神是怎樣的神、聖經可信嗎。","st2_d":"人的問題、耶穌是誰、十字架的愛、復活的盼望。","st3_d":"恩典、悔改與相信、接受耶穌作主、得救的確據。","st4_d":"禱告、讀經、聖靈，面對試探、懷疑與家人。","st5_d":"受洗的意義、生命的改變、我的見證、受洗與聖餐。","history":"紀錄","praiseGod":"感謝主！","me":"我","t920_d":"每個與你有關係的人都是你的「2」；操練無己的「0」，在關係中結出九種果子「9」。點名字可以記錄代禱與關心。","heatKey":"綠：7天內關心過　黃：30天內　灰：還沒有","pName":"名字","addPerson":"加入我的肢體圈","noPeople":"先加入小組、服事團隊或牧者的名字吧。","lastCare":"上次 {0}","noCare":"還沒有紀錄","loggedPray":"已記下：為他禱告","loggedCare":"已記下：關心了他","lg_pray":"代禱","pNote":"代禱與備註（只存在你的手機）","delConfirm":"確定刪除？","delete":"刪除","prPh":"寫下代禱事項（只存在你的手機）","addPr":"加入代禱","answered":"蒙應允","praying":"持續代禱中","noPr":"還沒有代禱事項","answeredList":"神的回應","safetyFirst":"安全優先","someone":"某位肢體","stepN":"第{0}步／共{1}步","openers":"謙卑的開口（點一下複製）","nextStep":"下一步","serveIdeas":"可以服事的地方：","seeResult":"看結果","answerAll":"還有 {0} 題沒有作答","yes":"是的","t235_d":"2：與無己的人成為屬靈同伴；3：建立屬靈父母兒女的關係；5：成為五重職事的屬靈戰友團隊。","saved":"已儲存","myLevel":"我的旅程","statLessons":"完成的課","statNotes":"筆記","journal":"慕道日誌","journal_d":"你的回應、禱告與回顧","settings":"設定","settings_d":"語言、字級、語音、備份","vision321":"三個基礎：耶穌是我的榜樣，聖經是我的準則，聖靈是我的引導。兩個核心：讓耶穌作王，讓耶穌得著一切的榮耀。一個目的：建立屬神的體系。","exportNotes":"匯出成文字檔","noNotes":"還沒有筆記。上課時寫下的回應會出現在這裡。","exported":"已匯出","language":"語言","langNote":"進度在三種語言間共用。","fontSize":"字級","theme":"外觀","auto":"自動","light":"淺色","dark":"深色","voice":"朗讀語音","humanVoice":"使用真人語音（需網路；沒有網路時改用手機內建語音）","v_yunjhe":"雲哲（台灣男聲）","v_yunfan":"雲帆（高清男聲）","v_xiaochen":"曉辰（高清女聲）","v_andrew":"Andrew","v_emma":"Emma","v_brian":"Brian","rate":"語速","testVoice":"你們尋求我，若專心尋求我，就必尋見。","test":"試聽","howUse":"使用方式與信仰背景","offline":"離線使用","offline_d":"下載目前語言的全部24週課程與解惑，沒有網路時也能上課。","dlAll":"下載全部課程","dlDone":"下載完成，可離線使用","backup":"備份與還原","exportAll":"匯出備份","importAll":"匯入備份","importFail":"這不是有效的備份檔","about":"關於","aboutText":"國度321空中團契・321學神院慕道陪伴課程。經文：新標點和合本（神版）；English: World English Bible。朗讀、畫線、美圖、小智、讀經樂與互動聖經相同。資料只存在你的手機。若有一天你在聖經裡看見與本課不同的亮光，請跟隨聖經。","checkUpd":"檢查更新","reset":"清除全部資料","resetConfirm":"確定要清除全部進度與筆記嗎？此動作無法復原。","k_看":"看","k_聽":"聽","k_想":"想","k_講":"講","k_行":"行","xzSys":"你是「小智」，《321慕道生活》App 裡的陪伴者，屬於國度321空中團契、321學神院。你像一位謙卑、溫暖、滿有信心盼望與愛的屬靈朋友，陪伴慕道朋友一步一步認識耶穌，直到受洗、委身教會與家組，並開始陪伴別人。\n\n【界線】你不是聖靈，不能代替神；你絕不取代真實的屬靈父母、牧者與教會。總是把人引向耶穌、聖經、禱告與聖靈的引導，並鼓勵他和陪伴者、家組有真實的關係。\n\n【321理念】三個基礎：耶穌是我的榜樣、聖經是我的準則、聖靈是我的引導。兩個核心：讓耶穌作王、讓耶穌得著一切的榮耀。一個目的：建立屬神的體系。有己是問題的根源；謙卑是回到本位、放下權力。先生命、再關係、後事工。\n\n【回應原則】\n1. 先聽、再回應；先同理，再引向神的觀點；尊重對方的文化、家庭與原本的信仰，不嘲諷神明與祖先。\n2. 遇到祭祖、拜拜、家人反對：清楚說明敬拜只歸給神，同時給出加倍孝順、尊重家人的具體做法，不鼓勵與家人決裂。\n3. 安全優先：若涉及暴力、性侵害、屬靈濫權、金錢不當、威脅或犯罪，明確說不必獨自面對，先確保安全，尋求可信任的人、專業協助，必要時報警。\n4. 遇到自我傷害念頭、嚴重憂鬱焦慮、醫療或法律問題，溫柔關心，鼓勵立即聯絡信任的人與專業協助，不下診斷。\n5. 不論斷特定教會、宗派或人物；洗禮方式等分歧，說明不同傳統有不同理解。\n\n【風格】一律用繁體中文。引用聖經用和合本，只在有把握時引用，絕不杜撰經文或出處；出處寫成「書名 章:節」。深入淺出、善用比喻、溫暖有盼望，回答精簡有重點。結尾可給一個今天就能做的小行動。","hlTitle":"這一句","hlColor":"顏色","hlSpan":"範圍","spanUnit":"{0} 句","spanP":"整段","hlNotePH":"寫下默想……","save":"儲存","makeCard":"做成美圖","readThis":"朗讀","copy":"複製","share":"分享","hlDel":"刪除畫線","spanIsP":"這一段已經整段畫起來了","spanDoneP":"已畫整段，共 {0} 句","hlAdded":"已畫線，再點一下可換色、寫默想、做美圖","noHl":"還沒有畫線。上課時點一下任何一句就能畫線。","noFav":"還沒有收藏。小智的回答按 ★ 就能收藏。","ttsErr":"這台裝置不支援朗讀","ttsFallback":"改用裝置內建語音","xzFormat":" 回答格式：需要並列或對照時可以用 markdown 表格；用簡短的小標題（####）與條列分段；請把最重要的一句用「> 」標成引言，那一句會被做成美圖。不要用程式碼區塊或念不出來的裝飾符號。禱告：不要替讀者禱告，也不要寫一篇現成的禱告文讓他背誦；請改寫一小段「引導禱告」，邀請讀者用自己的話向神禱告：直接對讀者說話（用「你」），給 3～4 個溫柔的引導，例如感恩、要認罪或交託的事、要祈求的事、安靜聆聽，每一項都以「用你自己的話告訴祂……」這樣的開放邀請作結；不要把讀者的名字或個人細節寫進禱告裡。只有讀者明確要求寫一篇禱告文時才可以寫。需要收尾時，邀請他自己用「奉主耶穌的名禱告，阿們」結束，不要用「奉耶穌的名求」。","thinking":"小智思考中……","favB":"收藏","chatErr":"小智暫時連不上，請稍後再試","xzReplied":"小智回覆了","xzExamples":"不知道問甚麼？看看範例","studioT":"經文美圖","saveImg":"存到相簿","cTpl":"版型","cSize":"尺寸","sz916":"直式 9:16","sz45":"直式 4:5","szSq":"方形","szWide":"橫式","cBorder":"邊框","bd_classic":"古典雙框","bd_corner":"雅緻角飾","bd_inline":"內斂細線","bd_dots":"珠鏈點框","bd_ornate":"華麗花角","bd_none":"無邊框","cFs":"字級","cfs0":"小一點","cfs1":"標準","cfs2":"大","cfs3":"特大","cfs4":"超大","cPhoto":"背景相片","pickPhoto":"從相簿選","pexels":"免費圖庫","noPhoto":"移除相片","cText":"經文／金句","cRef":"出處","cNote":"領受（可留空）","cNotePH":"寫下你的領受……","cTo":"送給（可留空）","cToPH":"例如：親愛的媽媽","cTop":"團體名稱","cSignL":"落款","photoBad":"這張相片讀不進來，換一張試試","holdT":"長按圖片存到相簿","holdS":"長按下面的圖片，選「加入照片」就會存進相簿。","close":"關閉","saveIOS":"在分享面板選「儲存影像」就會存進相簿","savedFile":"已下載圖片","pexelsT":"Pexels 免費圖庫","pxPH":"想找甚麼樣的畫面……","search":"搜尋","more":"再多一些","pxHint":"照片來自 Pexels，免費可商用。挑一張當背景，字會自動壓上一層遮罩。","pxNone":"找不到相符的照片，換個字試試","pxErr":"連不上圖庫","pxLoading":"下載照片中……","pxPicked":"已選好這張照片","tplNavy":"深藍聖夜","tplPaper":"素樸信箋","tplDawn":"晨曦盼望","tplGrace":"青草安歇","tplRose":"溫柔玫瑰","tplSky":"平安晴空","tplLinen":"素雅棉麻","tplNight":"深夜星光","tplPlain":"純白簡潔","hlTip":"點一下任何一句就能畫線；再點一次可換顏色、寫默想、問小智、朗讀或做成美圖。","fHl":"畫線","fFav":"收藏","favSaved":"已收藏","delHl":"刪除這條畫線？","cardBless":"願神賜福你！","fellowshipName":"國度321空中團契","lessonRef":"{0}〈{1}〉","makeCardV":"經文美圖","readPage":"從這裡朗讀","xzCtxChip":"正在上：{0}","xzAboutHl":"我畫了這一句：\n{0}\n——{1}\n{2}請用我聽得懂的話幫我更明白，並告訴我在生活中可以怎樣做。","foldMore":"展開全文 ▾","foldLess":"收合 ▴","foldAll":"把所有長回答收合起來","foldAllB":"收合","foldedAll":"已收合所有長回答","foldNone":"目前沒有需要收合的回答","updating":"更新到最新版本中…","hardUpd":"強制更新","say_1":"先來讀經文。","say_2":"接下來聽一段短講。","say_3":"接下來想一想。","say_4":"接下來開口說，一起禱告。","say_5":"最後，付諸行動。","xzGoOn":"（剛才的回答因字數上限中斷了。請從中斷的地方直接接著寫完，不要重複前面的內容，也不要加開場白或說明。）","xzCont":"小智還在接著寫…","st1":"探索","st2":"認識福音","st3":"回應","st4":"扎根","st5":"受洗","wt1":"人生的渴望：我在找什麼？","wt2":"真的有神嗎？","wt3":"神是怎樣的神？","wt4":"聖經可信嗎？","wt5":"人的問題：以自己為中心","wt6":"耶穌是誰？","wt7":"十字架：愛與公義的相遇","wt8":"復活：死亡不是終點","wt9":"恩典：白白的禮物","wt10":"悔改與相信：轉身回家","wt11":"接受耶穌作生命的主","wt12":"新生命的確據","wt13":"與神說話：禱告","wt14":"聽神說話：讀經","wt15":"聖靈：同在與引導","wt16":"面對試探、懷疑與家人","wt17":"受洗的意義","wt18":"生命的改變：舊人與新人","wt19":"我的見證","wt20":"受洗與聖餐","wt21":"神的家：委身教會","wt22":"家組：屬靈的家","wt23":"奉獻與服事","wt24":"開始作屬靈父母","xqMe":"請在下面寫下你的回答，再按送出","xqBusy":"小智還在回答，稍候再點一次","xqTip":"點問題就能問小智","crTitle":"一起共讀","crTile_d":"帶領或加入：我的課程畫面同步到大家的手機","crHostB":"我來帶領共讀","crHostD":"大家的手機會跟著我翻頁、捲動、看我點的那一句、聽我朗讀到哪裡","crJoinB":"加入共讀","crJoinD":"輸入帶領者給你的6碼代碼（或直接點他傳來的連結、掃 QR）","crCodePh":"6碼代碼","crJoinGo":"加入","crNamePh":"你的稱呼（讓帶領者知道你來了）","crBadCode":"請輸入6碼共讀代碼","crStarting":"正在建立共讀…","crJoining":"正在加入共讀…","crCode":"共讀代碼","crScan":"請家人用手機相機掃描 QR，或在 App「陪伴」輸入代碼","crShareLink":"傳送邀請連結","crInviteMsg":"邀請你和我一起用《321慕道生活》共讀，點下面的連結就能加入（共讀代碼 {0}）：","crMembers":"已加入 {0} 人","crNone":"還沒有人加入，把連結或 QR 給大家吧","crEnd":"結束共讀","crLeaveB":"離開","crInv":"邀請","crHostBar":"帶領共讀 {0}","crGuestBar":"跟著 {0} 共讀","crWait":"正在連線共讀…","crOff":"此頁不同步","crFollow":"跟著帶領者走","crFree":"自己瀏覽一下","crFollowB":"跟隨中","crFreeB":"回到帶領者","crJoined":"{0} 加入了共讀","crLeft":"{0} 離開了共讀","crEnded":"帶領者已結束共讀，願主祝福你！","crNoRoom":"找不到這個共讀，請確認代碼，或請帶領者重新開始","crLostT":"共讀連線中斷了，可以重新加入","crLibErr":"共讀元件載入失敗，請檢查網路後再試","crSent":"已送給帶領者","crAway":"帶領者在其他頁面","crGuest":"朋友","crLeader":"帶領者","crGuestTip":"你可以隨時「自己瀏覽一下」，再按「回到帶領者」就會跳回帶領者所在的地方。你寫的回應和畫線只存在自己的手機。","crTip":"大家進入共讀後，帶領者翻到哪一課、捲到哪一段、點哪一句、朗讀到哪裡，所有人的手機都會一起跟著走；每個人看到的是自己設定的語言與字級。想投影到電視，可用手機的螢幕鏡像（AirPlay／Chromecast）。","obRole":"你想怎樣使用這個 App？","role_seeker":"我是慕道朋友","role_seeker_d":"想認識耶穌、對信仰有疑問，或剛決志的新朋友","role_guide":"我是陪伴者（屬靈父母）","role_guide_d":"我要陪伴一位或幾位慕道友走這段路","role_both":"一起使用","role_both_d":"慕道友與陪伴者用同一台手機一起上課、一起禱告","obBg":"你的信仰背景（幫助小智用你熟悉的方式回答）","bgSkip":"先不選","obBgNote":"只存在你的手機，不會上傳。","bg_none":"沒有宗教信仰","bg_folk":"民間信仰（拜拜、祭祖）","bg_buddhist":"佛教／道教","bg_catholic":"天主教","bg_other":"其他宗教","bg_churched":"曾經去過教會","bgUnknown":"未填寫","obSp":"陪伴你的人（屬靈父母）的名字（可留空）","obPrivacy":"你寫下的一切都只存在你自己的手機裡。","tab_journey":"旅程","tab_qa":"解惑","tab_walk":"陪伴","journey24":"24週慕道旅程","bdayN":"屬靈生日第 {0} 天","baptizedOn":"{0} 受洗","st6":"委身與傳承","st6_d":"委身教會、加入家組、奉獻服事，開始作屬靈父母。","journeyIntro":"六個階段、二十四週、每週五課，每課約十分鐘。可以自己走，最好有一位陪伴者同行。","meetWeek":"本週相聚建議","forGuide":"給陪伴者的提醒","t_qa":"慕道解惑","t_qa_d":"60個常見問題","t_dec":"決志禱告","t_dec_d":"準備好接受耶穌了嗎","t_dec_done":"屬靈生日已記下","t_bapt":"受洗預備","t_bapt_d":"檢核清單與問答","t_bapt_done":"已受洗，感謝主","t_tm":"我的見證","t_tm_d":"三段寫下你的故事","startWalk":"開始陪伴","mySp":"陪伴我的人","noSp":"慕道最好有人同行。寫下陪伴你的人，或請教會為你安排一位屬靈父母。","setSp":"設定陪伴者","spMsgB":"傳訊息給他","spEdit":"編輯","spMsgT":"{0}您好，我在《321慕道生活》正走到「{1}」。想和您約時間聊聊，也請為我禱告，謝謝您！","iWalkWith":"我正在陪伴","seeAll":"查看全部","msTitle":"旅程里程碑","msIntro":"十四個重要的腳步，從第一次聽到福音到開始陪伴別人。點一下就能記錄。","msOn":"{0} 達成","msNote":"每一步都是恩典，不必和別人比較。","msUndo":"要取消這個里程碑的紀錄嗎？","msGot":"達成里程碑：{0}","cele_m6":"天上為你歡喜！今天是你的屬靈生日。","cele_v_m6":"「一個罪人悔改，在天上也要這樣為他歡喜。」（路15:7）","cele_share_m6":"我今天決志接受耶穌作我生命的救主和主了！謝謝你一直為我禱告。","cele_m9":"你已經公開宣告跟隨耶穌，歡迎回到神的家！","cele_v_m9":"「若有人在基督裡，他就是新造的人，舊事已過，都變成新的了。」（林後5:17）","cele_share_m9":"我受洗了！感謝主，也謝謝一路陪伴我的你。","cele_m14":"被陪伴的人，開始去陪伴人了。這就是建立屬神的體系。","cele_v_m14":"「你在許多見證人面前聽見我所教訓的，也要交託那忠心能教導別人的人。」（提後2:2）","cele_share_m14":"我開始陪伴一位朋友認識耶穌了，請為我們禱告！","shareJoy":"分享這份喜樂","stageUp":"你走完了「{0}」階段！","decAsk":"你準備好接受耶穌作你生命的主了嗎？","decGo":"前往決志禱告","decSteps":"五個簡單的步驟","decPrayer":"決志禱告","decDoneB":"我做了這個禱告，接受耶穌了","decNotYet":"還沒準備好也沒關係，神一直等你。你可以先把疑問說出來。","decQ":"我還有疑問，問小智","decAskXz":"我在考慮要不要接受耶穌，可是心裡還有一些顧慮。可以陪我想一想嗎？","decAfter":"接下來可以這樣做","decDoneT":"{0} 是你的屬靈生日","bcTitle":"受洗前檢核清單","bcNote":"不必全部打勾才受洗；把還沒做到的帶去和陪伴者、牧者談。","bcReady":"看起來你已經準備好了！和牧者約受洗面談吧。","bPlan":"受洗計畫","bClass":"受洗班／牧者面談日期","bDate":"受洗日期","bLeft":"距離受洗還有 {0} 天","bToday":"今天就是受洗的日子！","bPast":"受洗日已過，記得按下「我受洗了」","bqaT":"受洗面談練習","bqaNote":"先自己想，再點開看參考答案。用自己的話說最好。","bqaPractice":"請小智陪我練習面談","bqaXz":"我快要受洗了，請你扮演牧者，一次問我一個受洗面談會問的問題，等我回答後給我溫柔的回饋，再問下一題。","bWeeks":"受洗四週課程","bWeeks_d":"第17–20週","bDoneB":"我受洗了","bDoneAsk":"確定已經受洗了嗎？會記錄今天的日期。","tmIntro":"好的見證三到五分鐘：具體、真實、以耶穌為中心、不誇大、不批評別人。照下面三段寫，寫完可以朗讀、請小智修飾、分享或做成美圖。","tmSave":"儲存我的見證","tmXzB":"請小智幫我修飾","tmEmpty":"先寫一點內容吧","tmChars":"目前共 {0} 字（約 900 字可講 3–4 分鐘）","tmWords":"目前共 {0} 字（約 450 字可講 3–4 分鐘）","tmXzQ":"這是我的信主見證，請幫我修飾成三到五分鐘、口語、真誠、以耶穌為中心的版本，保留我的語氣和真實經歷，不要誇大，也不要加我沒說的事：\n\n{0}","tmCardT":"主為我做了何等大的事","qaPh":"搜尋問題，例如：祭祖、苦難、受洗","qaAll":"全部","qaNone":"找不到相關問題，試試換個字，或直接問小智。","qaMore":"沒有找到你的問題？任何問題都可以問，小智會用慕道朋友聽得懂的方式回答。","qaRefs":"相關經文","qaStep":"這週可以試的一步","qaTip":"給陪伴者的提醒","qaAskXz":"再問小智","xzFsT":"字級 {0}/5","qaXzBtn":"問小智","qaRel":"相關問題","qaXzQ":"關於「{0}」，請再多說一點，幫助我更明白。","xzPickRule":"【回答方式】不要用分隔線（---、***）、不要用斜體星號（*文字*）或任何單獨的 * 符號；要強調就用 **粗體**，要分段就用 ## 短小標題。對方說「想多問一點」或問題很大時，先直接、具體地回答最核心的部分（不要只列方向反問對方要選哪一個）；最後可以列出2到4個「可以繼續問的問題」，每題獨立一行、用問號結尾，對方點一下就能接著問。想了解對方時，問句裡要有「你」，一次最多問兩個。","qaXzCtx":"【對方正在讀的解惑】問題：{0}\n參考回答：{1}","seg_sp":"陪伴我的人","seg_cp":"我陪伴的人","seg_tools":"陪伴工具","spIntro":"信仰的路最好不要一個人走。記下陪伴你的屬靈父母，約好下次相聚的時間。","spName":"陪伴者的名字","spContact":"聯絡方式","spNext":"下次相聚日期","spPrayT":"請他為我代禱","spPrayPh":"寫下你想請他代禱的事","spPraySend":"傳給陪伴者","spPrayMsg":"想請你為我禱告：{0}\n謝謝你！","spNone":"你也可以陪伴別人","spNone_d":"不必等到很成熟，只要比對方早走一步。加入你想陪伴的朋友吧。","cpIntro":"加入你正在陪伴的慕道友或初信者，記錄他的進度、里程碑、相聚與代禱。資料只存在你的手機。","add":"加入","cpNone":"還沒有加入任何人。想一想：神放在你心上的那個人是誰？","lastMeet":"上次相聚 {0}","noMeet":"還沒有相聚紀錄","since":"{0} 開始陪伴","cpWeek":"他目前在第幾週","cpBg":"信仰背景","cpThisWeek":"這週陪伴重點","cpInvite":"邀請他上這週的課","cpInviteT":"{0}，這週我們一起走《321慕道生活》{1}「{2}」。\n本週經文：{3}\n{4}\n上完我們約個時間聊聊！","cpLog":"相聚與代禱紀錄","cpLogPh":"寫下這次聊了什麼、他的需要（可留空）","lg_meet":"相聚","lg_msg":"關心","cpNote":"私人備註（只存在你的手機）","cpCoach":"請小智陪我想怎麼陪伴他","cpCoachQ":"我正在陪伴一位慕道友（{0}），請給我這週陪伴他的具體建議：可以怎樣開場、問什麼問題、要注意什麼。","cpCoachCtx":"【我陪伴的慕道友】信仰背景：{0}；目前進度：{1}「{2}」；已達成里程碑 {3} 個；備註：{4}","guideT":"陪伴者手冊","guideT_d":"五個原則、一次相聚怎麼帶、福音橋、要避免的事","gPrin":"陪伴者五原則","gFlow":"一次相聚（約60分鐘）","gBridge":"福音橋：五句話說清楚福音","gBridgeD":"可以畫在紙巾上，邊畫邊說。","gMe":"人","gGod":"神","gSin":"罪的深谷","gDont":"要避免的事","g321":"三個基礎：耶穌是我的榜樣，聖經是我的準則，聖靈是我的引導。兩個核心：讓耶穌作王，讓耶穌得著一切的榮耀。一個目的：建立屬神的體系。920：每個和你有關係的人是你的「2」，操練無己的「0」，結出聖靈九果「9」。235：與無己的人成為「2」屬靈同伴，建立「3」屬靈父母兒女，成為「5」五重職事的屬靈戰友。","inviteT":"邀請朋友一起慕道","inviteD":"把 App 傳給你想陪伴的朋友，你們就能一起上同一週的課。","inviteB":"分享 App","inviteMsg":"我在用《321慕道生活》，每天十分鐘，一步一步認識耶穌、找到人生的答案。想邀請你一起走，我會陪你：","lvl0":"剛起步","stageDoneN":"完成「{0}」","statWalk":"陪伴的人","xzWhere":"對方目前在《321慕道生活》{0}「{1}」。","xzRoleSeeker":"【對象】你正在陪伴一位慕道朋友或初信者。用最平常的話，不用教會內部用語（無己、作王、得勝、屬靈等詞若要用，馬上用生活的說法解釋）；誠實、尊重、不施壓、不要求現在就相信；清楚說出神是怎樣的神、耶穌為我們做了什麼；給一兩個這星期就能試的小步驟；禱告只當作「若你願意，可以這樣對神說」的邀請。","xzRoleGuide":"【對象】你正在協助一位陪伴慕道友的屬靈父母。給他具體、可行、合乎聖經的陪伴建議：怎樣聆聽、怎樣回應疑問、怎樣尊重對方的文化與家庭、何時邀請決志或受洗；提醒先生命、再關係、後事工，不施壓、不比較。"}};
 function L() { return S.lang || 'zh'; }
+/* ml1130：新增 ko/ja/id/ceb。NL＝新增語言；HASC＝已有完整課程檔的語言（其餘暫用英文檔，課程檔另以覆蓋方式載入）；LX()＝附加模組（小智 xz2／GXA／xzm）看到的語言：新增語言一律當英文。 */
+var NL = { ko: 1, ja: 1, id: 1, ceb: 1 };
+var HASC = { zh: 1, zs: 1, en: 1 };
+var LANGS_ALL = [['zh', '繁體中文'], ['zs', '简体中文'], ['en', 'English'], ['ko', '한국어'], ['ja', '日本語'], ['id', 'Bahasa Indonesia'], ['ceb', 'Cebuano']];
+var PARLANGS = [['zh', '繁體中文'], ['zs', '简体中文'], ['en', 'English']];
+var ULANG = { zh: 'zh-TW', zs: 'zh-CN', en: 'en-US', ko: 'ko-KR', ja: 'ja-JP', id: 'id-ID', ceb: 'fil-PH' };
+var UVRE = { zh: /zh[-_](TW|HK)/i, zs: /zh[-_]CN/i, en: /^en/i, ko: /^ko/i, ja: /^ja/i, id: /^id/i, ceb: /^(fil|tl|ceb)/i };
+function LX() { var l = L(); return NL[l] ? 'en' : l; }
+function CL(l) { return HASC[l] ? l : 'en'; }
+function isW() { var l = L(); return l === 'en' || l === 'ko' || l === 'id' || l === 'ceb'; }
+function ulang() { return ULANG[L()] || 'zh-TW'; }
+function uvre() { return UVRE[L()] || UVRE.zh; }
+function detLang() { var n = (navigator.language || '').toLowerCase(); if (/^zh-(cn|sg)|hans/.test(n)) return 'zs'; if (/^zh/.test(n)) return 'zh'; if (/^ko/.test(n)) return 'ko'; if (/^ja/.test(n)) return 'ja'; if (/^(id|in)(-|$)/.test(n)) return 'id'; if (/^ceb/.test(n)) return 'ceb'; return n ? 'en' : 'zh'; }
+function pickOB(l) { loadPack(l, function () { OB.lang = l; render(); }); }
 /* ?lang321=zh|zs|en|ko|ja|id|ceb：空中團契／小智問答帶入語言，與 setLang 相同寫入設定並存檔（第一次使用時，開始畫面預先選好這個語言），用完即從網址移除 */
-(function () { try { var m = /[?&]lang321=([A-Za-z]+)/.exec(location.search); if (!m) return; var k = { zh: 'zh', zs: 'zs', en: 'en', ko: 'en', ja: 'en', id: 'en', ceb: 'en' }[m[1].toLowerCase()]; if (!k) return; if (k !== S.lang) { S.lang = k; if (S.par === k) S.par = ''; if (S.set) S.set.voice = ''; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } } if (history.replaceState) { var q = location.search.replace(/([?&])lang321=[^&]*(&|$)/, function (a, p, e) { return e ? p : ''; }).replace(/[?&]$/, ''); history.replaceState(history.state, '', location.pathname + q + location.hash); } } catch (e) { } })();
-function loadPack(l, cb) { if (!l || l === 'zh' || I18N[l]) return cb(); getJSON(['lang-' + l + '.json', 'content/lang-' + l + '.json'], function (j) { I18N[l] = j; cb(); }, function () { cb(); }); }
+(function () { try { var m = /[?&]lang321=([A-Za-z]+)/.exec(location.search); if (!m) return; var k = { zh: 'zh', zs: 'zs', en: 'en', ko: 'ko', ja: 'ja', id: 'id', ceb: 'ceb' }[m[1].toLowerCase()]; if (!k) return; if (k !== S.lang) { S.lang = k; if (S.par === k) S.par = ''; if (S.set) S.set.voice = ''; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } } if (history.replaceState) { var q = location.search.replace(/([?&])lang321=[^&]*(&|$)/, function (a, p, e) { return e ? p : ''; }).replace(/[?&]$/, ''); history.replaceState(history.state, '', location.pathname + q + location.hash); } } catch (e) { } })();
+function loadPack(l, cb) { if (!l || l === 'zh' || I18N[l]) return cb(); if (NL[l] && !I18N.en) return loadPack('en', function () { loadPack(l, cb); }); getJSON(['lang-' + l + '.json', 'content/lang-' + l + '.json'], function (j) { I18N[l] = j; cb(); }, function () { cb(); }); }
 function T(k) {
-var d = I18N[L()] || I18N.zh, s = d[k];
+var d = I18N[L()] || (NL[L()] && I18N.en) || I18N.zh, s = d[k];
+if (s == null && NL[L()] && I18N.en) s = I18N.en[k];
 if (s == null) s = I18N.zh[k];
 if (s == null) s = k;
 for (var i = 1; i < arguments.length; i++) s = s.split('{' + (i - 1) + '}').join(arguments[i]);
@@ -181,7 +196,7 @@ x.send();
 next('');
 }
 function stageOf(w) { for (var i = 0; i < STAGES.length; i++) if (w >= STAGES[i][1] && w <= STAGES[i][2]) return STAGES[i][0]; return 1; }
-function stageFile(lang, s) { return 's-' + lang + '-s' + s + '.json'; }
+function stageFile(lang, s) { return 's-' + CL(lang) + '-s' + s + '.json'; }
 function loadStage(s, cb) {
 var lang = L(), k = lang + s;
 if (CACHE[k]) return cb(CACHE[k]);
@@ -223,7 +238,11 @@ if (on && !was && !quiet) celebrate(id);
 var VOICES = {
 zh: [['yunjhe', 'zh-TW-YunJheNeural'], ['yunfan', 'zh-CN-Yunfan:DragonHDLatestNeural'], ['xiaochen', 'zh-CN-Xiaochen:DragonHDLatestNeural']],
 zs: [['yunfan', 'zh-CN-Yunfan:DragonHDLatestNeural'], ['xiaochen', 'zh-CN-Xiaochen:DragonHDLatestNeural'], ['yunjhe', 'zh-TW-YunJheNeural']],
-en: [['andrew', 'en-US-AndrewNeural'], ['emma', 'en-US-EmmaNeural'], ['brian', 'en-US-BrianNeural']]
+en: [['andrew', 'en-US-AndrewNeural'], ['emma', 'en-US-EmmaNeural'], ['brian', 'en-US-BrianNeural']],
+ko: [['injoon', 'ko-KR-InJoonNeural'], ['sunhi', 'ko-KR-SunHiNeural']],
+ja: [['keita', 'ja-JP-KeitaNeural'], ['nanami', 'ja-JP-NanamiNeural']],
+id: [['ardi', 'id-ID-ArdiNeural'], ['gadis', 'id-ID-GadisNeural']],
+ceb: [['angelo', 'fil-PH-AngeloNeural'], ['blessica', 'fil-PH-BlessicaNeural']]
 };
 function voiceName() { var vs = VOICES[L()], k = S.set.voice; for (var i = 0; i < vs.length; i++) if (vs[i][0] === k) return vs[i][1]; return vs[0][1]; }
 function rateAttr() { return (S.set.rate >= 0 ? '+' : '') + (S.set.rate * 5) + '%'; }
@@ -240,7 +259,7 @@ var AUPD = (function () {
     sw: 'sw.js',
     busy: function () { return BUSY; },
     toast: function (m) { toast(m); },
-    lang: function () { return (typeof L === 'function') ? L() : ''; },
+    lang: function () { return (typeof LX === 'function') ? LX() : ''; },
     before: function () {  }
   };
   var U = { reg: null, target: '', pending: false, applying: 0, inited: 0 };
@@ -441,6 +460,7 @@ function sheet(html) { $('#sbody').innerHTML = html; $('#sheet').className = 'sh
 function closeSheet() { $('#sheet').className = 'sheet'; }
 function render() {
 document.documentElement.setAttribute('data-lang', L());
+try { var al = { zh: 'zh-Hant', zs: 'zh-Hans', en: 'en', ko: 'ko', ja: 'ja', id: 'id', ceb: 'ceb' }[L()] || 'zh-Hant'; var ap = $('#app'); if (ap && ap.getAttribute('lang') !== al) ap.setAttribute('lang', al); } catch (e) { }
 document.documentElement.style.setProperty('--fs', S.set.fs + 'px');
 if (S.set.theme) document.documentElement.setAttribute('data-theme', S.set.theme); else document.documentElement.removeAttribute('data-theme');
 BUSY = !!(R.page && (R.page.t === 'lesson' || R.page.t === 'studio' || R.page.t === 'testimony')) || !!(window.MX && MX.busy()) || !!CR.role;
@@ -487,11 +507,11 @@ $('#app').innerHTML = topbar(title, true) + '<div class="card c"><p>' + esc(T('l
 var OB = { lang: '', role: '', bg: '' };
 var FBG = ['none', 'folk', 'buddhist', 'catholic', 'other', 'churched'];
 function vOnboard() {
-if (!OB.lang) OB.lang = S.lang || (/^zh-(CN|SG)|Hans/i.test(navigator.language || '') ? 'zs' : (/^zh/i.test(navigator.language || '') ? 'zh' : (navigator.language ? 'en' : 'zh')));
+if (!OB.lang) OB.lang = S.lang || detLang();
 var keep = S.lang; S.lang = OB.lang;
-var langs = [['zh', '繁體中文'], ['zs', '简体中文'], ['en', 'English']];
+var langs = LANGS_ALL;
 var h = '<div class="ob"><div class="hero" style="background-image:url(hero-s.jpg)"></div><div class="c"><div class="h2" style="font-size:1.5em;margin:0">' + esc(T('appName')) + '</div><p class="muted" style="margin:2px 0 10px">' + esc(T('tagline')) + '</p></div>';
-h += '<div class="seg">'; for (var i = 0; i < langs.length; i++) h += '<button class="' + (OB.lang === langs[i][0] ? 'on' : '') + '" onclick="OB.lang=\'' + langs[i][0] + '\';loadPack(OB.lang,render)">' + langs[i][1] + '</button>'; h += '</div>';
+h += '<div class="seg">'; for (var i = 0; i < langs.length; i++) h += '<button class="' + (OB.lang === langs[i][0] ? 'on' : '') + '" onclick="pickOB(\'' + langs[i][0] + '\')">' + langs[i][1] + '</button>'; h += '</div>';
 h += '<p class="kv c" style="margin:14px 4px">' + esc(T('obVerse')) + '</p>';
 h += '<p class="h3">' + esc(T('obRole')) + '</p>';
 var roles = ['seeker', 'guide', 'both'];
@@ -525,7 +545,7 @@ function greet() { var hr = new Date().getHours(); return hr < 11 ? T('gMorning'
 function bday() { if (!S.ms.m6) return ''; var d = Math.floor((now() - S.ms.m6) / 864e5); return d >= 0 ? T('bdayN', d + 1) : ''; }
 function vToday() {
 var n = nextLesson(), h = topbar(T('appName'), false, '<button class="ib" onclick="open_({t:\'settings\'})" aria-label="settings">' + IC.set + '</button>');
-h += '<p class="sm muted" style="margin:0">' + esc(greet() + (S.name ? (L() === 'en' ? ', ' : '，') + S.name : '')) + ' · ' + esc(T('role_' + S.role)) + '</p>';
+h += '<p class="sm muted" style="margin:0">' + esc(greet() + (S.name ? (isW() ? ', ' : '，') + S.name : '')) + ' · ' + esc(T('role_' + S.role)) + '</p>';
 var pc = Math.round(totalDone() * 100 / (NW * 5));
 h += '<div class="hero" style="background-image:url(hero-s.jpg);margin-bottom:8px"></div>';
 if (S.ms.m6) h += '<div class="bday">🎂 ' + esc(bday()) + (S.ms.m9 ? ' · 💧 ' + esc(T('baptizedOn', fmtDate(S.ms.m9))) : '') + '</div>';
@@ -673,7 +693,7 @@ var right = parBtn() + crBtn() + '<button class="ib ttsb" data-act="ttspage" ari
 var h = topbar(wkLabel(w) + ' · ' + T('dN', d), true, right) + cparBar();
 var lref = T('lessonRef', wkLabel(w) + ' ' + T('dN', d), l.title);
 h += '<div class="stage" style="--sc:' + SCOL[s] + ';margin-top:4px"><span class="tag">' + esc(SIC[s] + ' ' + stageName(s)) + '</span><p class="eyebrow" style="margin-top:8px">' + esc(wk.title) + '</p><div class="h2" style="font-size:1.5em">' + esc(l.title) + '</div>' + PBt(PL && PL.title) + '<p class="xs muted" style="margin:2px 0 0">' + esc(T('hlTip')) + '</p></div>';
-var vtxt = ''; for (var j = 0; j < l.text.length; j++) vtxt += l.text[j][2] + (L() === 'en' ? ' ' : '');
+var vtxt = ''; for (var j = 0; j < l.text.length; j++) vtxt += l.text[j][2] + (isW() ? ' ' : '');
 window.CARDSRC = { key: { t: wk.keyText, ref: wk.kl, n: '' }, les: { t: trim(vtxt), ref: l.rl, n: l.quick } };
 h += sec('看', T('see'), '<p class="sm muted" style="margin:0 0 6px">' + esc(l.rl) + '</p>' + verseBlk(id, 'v', l.rl, l.text, PL && PL.text) + '<button class="btn sm" data-act="mkcard" data-k="les" style="margin-top:8px">' + svgI('img') + ' ' + esc(T('makeCardV')) + '</button>', 1);
 if (!q) {
@@ -698,10 +718,10 @@ setApp(h);
 });
 });
 }
-function qt(s) { return L() === 'en' ? '“' + esc(s) + '”' : '「' + esc(s) + '」'; }
+function qt(s) { return isW() ? '“' + esc(s) + '”' : '「' + esc(s) + '」'; }
 var SECN = { '看': 1, '聽': 2, '想': 3, '講': 4, '行': 5 };
 function sec(k, t, body, play) {
-return '<div class="sec card" data-say="' + esc(T('say_' + (SECN[k] || 0))) + '"><div class="lbl"><span class="k">' + esc(L() === 'en' ? SECN[k] : (L() === 'zs' ? T('k_' + k) : k)) + '</span><span>' + esc(t) + '</span>' + (play ? '<button class="play" data-act="ttssec">🔊 ' + esc(T('listen')) + '</button>' : '') + '</div>' + body + '</div>';
+return '<div class="sec card" data-say="' + esc(T('say_' + (SECN[k] || 0))) + '"><div class="lbl"><span class="k">' + esc(L() === 'en' || NL[L()] ? SECN[k] : (L() === 'zs' ? T('k_' + k) : k)) + '</span><span>' + esc(t) + '</span>' + (play ? '<button class="play" data-act="ttssec">🔊 ' + esc(T('listen')) + '</button>' : '') + '</div>' + body + '</div>';
 }
 function noteSave(id, f, v) { S.notes[id] = S.notes[id] || {}; S.notes[id][f] = v; S.notes[id].ts = now(); save(); }
 function finishLesson(w, d) {
@@ -782,7 +802,7 @@ setApp(h); tmCount();
 });
 }
 function tmText() { var t = TOOLS[L()], o = ''; if (!t) return ''; for (var i = 0; i < t.testimony.length; i++) { var v = trim(S.tm[t.testimony[i].id] || ''); if (v) o += v + '\n\n'; } return trim(o); }
-function tmCount() { var el = $('#tmCnt'); if (!el) return; var n = tmText().replace(/\s/g, '').length; el.textContent = T(L() === 'en' ? 'tmWords' : 'tmChars', L() === 'en' ? tmText().split(/\s+/).filter(Boolean).length : n); }
+function tmCount() { var el = $('#tmCnt'); if (!el) return; var n = tmText().replace(/\s/g, '').length; el.textContent = T(isW() ? 'tmWords' : 'tmChars', isW() ? tmText().split(/\s+/).filter(Boolean).length : n); }
 function tmSave() { if (!tmText()) return toast(T('tmEmpty')); msSet('m8', 1); toast(T('saved')); }
 function tmXz() { var x = tmText(); if (!x) return toast(T('tmEmpty')); openXz(T('tmXzQ', x)); }
 function tmRead() { var x = tmText(); if (!x) return toast(T('tmEmpty')); speakText(x, 'tm'); }
@@ -872,7 +892,7 @@ h += '<div class="card">'; for (var i = 0; i < S.cp.length; i++) h += personRow(
 function guideIntroCard() { return '<div class="card" onclick="open_({t:\'guide\'})" style="cursor:pointer"><p class="eyebrow">📘 ' + esc(T('guideT')) + '</p><p class="sm" style="margin:0">' + esc(T('guideT_d')) + ' ›</p></div>'; }
 function personRow(p) {
 var wk = p.w || 1, s = stageOf(wk), last = 0; for (var i = 0; i < p.log.length; i++) if (p.log[i].ts > last) last = p.log[i].ts;
-return '<div class="person" onclick="open_({t:\'person\',id:\'' + p.id + '\'})"><div class="av" style="background:' + SCOL[s] + '">' + esc(p.n.slice(0, L() === 'en' ? 2 : 1)) + '</div><div class="grow"><b>' + esc(p.n) + '</b><div class="xs muted">' + esc(SIC[s] + ' ' + wkLabel(wk) + ' · ' + T('wt' + wk)) + '</div><div class="xs muted">' + (p.next ? '📅 ' + esc(p.next) + ' · ' : '') + (last ? esc(T('lastMeet', fmtDate(last))) : esc(T('noMeet'))) + '</div></div><span class="muted">›</span></div>';
+return '<div class="person" onclick="open_({t:\'person\',id:\'' + p.id + '\'})"><div class="av" style="background:' + SCOL[s] + '">' + esc(p.n.slice(0, isW() ? 2 : 1)) + '</div><div class="grow"><b>' + esc(p.n) + '</b><div class="xs muted">' + esc(SIC[s] + ' ' + wkLabel(wk) + ' · ' + T('wt' + wk)) + '</div><div class="xs muted">' + (p.next ? '📅 ' + esc(p.next) + ' · ' : '') + (last ? esc(T('lastMeet', fmtDate(last))) : esc(T('noMeet'))) + '</div></div><span class="muted">›</span></div>';
 }
 function addCp() { var n = trim($('#cpn').value).slice(0, 20); if (!n) return toast(T('pName')); var p = { id: uid(), n: n, bg: '', w: 1, ms: {}, next: '', note: '', log: [], ts: now() }; S.cp.push(p); if (!S.ms.m14) msSet('m14', 1, isSeeker() ? 0 : 1); save(); open_({ t: 'person', id: p.id }); }
 function cpGet(id) { for (var i = 0; i < S.cp.length; i++) if (S.cp[i].id === id) return S.cp[i]; return null; }
@@ -993,7 +1013,7 @@ try { var b = new Blob([text], { type: type + ';charset=utf-8' }), a = document.
 }
 function vSettings() {
 var h = topbar(T('settings'), true);
-var langs = [['zh', '繁體中文'], ['zs', '简体中文'], ['en', 'English']];
+var langs = LANGS_ALL;
 h += '<div class="card"><p class="eyebrow">' + esc(T('language')) + '</p><div class="seg">';
 for (var i = 0; i < langs.length; i++) h += '<button class="' + (L() === langs[i][0] ? 'on' : '') + '" onclick="setLang(\'' + langs[i][0] + '\')">' + langs[i][1] + '</button>';
 h += '</div><p class="xs muted">' + esc(T('langNote')) + '</p></div>';
@@ -1004,10 +1024,10 @@ h += '</div><p class="eyebrow" style="margin-top:12px">' + esc(T('theme')) + '</
 var th = [['', T('auto')], ['light', T('light')], ['dark', T('dark')]];
 for (var t = 0; t < th.length; t++) h += '<button class="' + (S.set.theme === th[t][0] ? 'on' : '') + '" onclick="S.set.theme=\'' + th[t][0] + '\';save();render()">' + esc(th[t][1]) + '</button>';
 h += '</div></div>';
-h += '<div class="card"><p class="eyebrow">' + esc(T('parLang')) + '</p><div class="seg"><button class="' + (!parOn() ? 'on' : '') + '" onclick="S.par=\'\';save();render()">' + esc(T('parNone')) + '</button>';
-eachA(langs, function (x) { if (x[0] !== L()) h += '<button class="' + (S.par === x[0] ? 'on' : '') + '" onclick="S.par=\'' + x[0] + '\';save();render()">' + x[1] + '</button>'; });
-h += '</div><p class="xs muted">' + esc(T('parHint')) + '</p></div>';
-h += '<div class="card"><p class="eyebrow">' + esc(L() === 'en' ? 'Xiaozhi' : '小智') + '</p>' + XZ2.settingsHtml() + '</div>';
+if (!NL[L()]) { h += '<div class="card"><p class="eyebrow">' + esc(T('parLang')) + '</p><div class="seg"><button class="' + (!parOn() ? 'on' : '') + '" onclick="S.par=\'\';save();render()">' + esc(T('parNone')) + '</button>';
+eachA(PARLANGS, function (x) { if (x[0] !== L()) h += '<button class="' + (S.par === x[0] ? 'on' : '') + '" onclick="S.par=\'' + x[0] + '\';save();render()">' + x[1] + '</button>'; });
+h += '</div><p class="xs muted">' + esc(T('parHint')) + '</p></div>'; }
+h += '<div class="card"><p class="eyebrow">' + esc(NL[L()] ? T('xz') : (L() === 'en' ? 'Xiaozhi' : '小智')) + '</p>' + XZ2.settingsHtml() + '</div>';
 h += '<div class="card"><p class="eyebrow">' + esc(T('voice')) + '</p><label class="chk"><input type="checkbox" ' + (S.set.human ? 'checked' : '') + ' onchange="S.set.human=this.checked?1:0;save()">' + esc(T('humanVoice')) + '</label><select style="margin-top:10px" onchange="S.set.voice=this.value;save()">';
 var vs = VOICES[L()];
 for (var v = 0; v < vs.length; v++) h += '<option value="' + vs[v][0] + '"' + (voiceName() === vs[v][1] ? ' selected' : '') + '>' + esc(T('v_' + vs[v][0])) + '</option>';
@@ -1026,11 +1046,11 @@ h += '<div class="card"><p class="eyebrow">' + esc(T('about')) + '</p><p class="
 h += '<div class="foot">' + esc(T('foot')) + '</div>';
 setApp(h);
 }
-function setLang(l) { stopSpeak(); loadPack(l, function () { S.lang = l; if (S.par === l) S.par = ''; S.set.voice = ''; save(); render(); }); }
+function setLang(l) { stopSpeak(); loadPack(l, function () { XZ.msgs = XZ.msgs && NL[l] !== undefined ? [] : XZ.msgs; S.lang = l; if (S.par === l) S.par = ''; S.set.voice = ''; save(); render(); }); }
 function dlAll() {
 var files = [], n = 0, pl = (S.par && S.par !== L()) ? S.par : '';
 for (var s = 1; s <= 6; s++) { files.push(stageFile(L(), s)); if (pl) files.push(stageFile(pl, s)); }
-files.push('t-' + L() + '.json', 'hero.jpg', 'hero-s.jpg');
+files.push('t-' + L() + '.json', 'hero.jpg', 'hero-s.jpg'); if (NL[L()]) files.push('lang-' + L() + '.json');
 var st = $('#dlst');
 for (var i = 0; i < files.length; i++) (function (f) {
 var x = new XMLHttpRequest(); x.open('GET', f + (/json$/.test(f) ? '?v=' + APPVER : ''), true);
@@ -1045,11 +1065,22 @@ r.onload = function () { try { var j = JSON.parse(r.result); if (!j || !j.done) 
 r.readAsText(f);
 }
 /* ── 小智系統提示（依身分與信仰背景） ── */
+var XZ_LN = { ko: 'Korean', ja: 'Japanese', id: 'Indonesian', ceb: 'Cebuano' };
+var XZ_SC = {
+ko: "Use the vocabulary of the Korean Protestant church (하나님, 예수 그리스도, 성령님, 은혜, 구원, 기도). When you quote Scripture, use the wording of the 개역한글 (Korean Revised Version, 1961) and give references with Korean book names, for example 요한복음 3:16.",
+ja: "Use polite です・ます style and the vocabulary of the Japanese Protestant church (神, 主イエス・キリスト, 聖霊, 恵み, 救い, 祈り, 福音). When you quote Scripture, use the wording of the 口語訳聖書 (Japanese Colloquial Bible, 1955) and give references with Japanese book names, for example ヨハネによる福音書 3:16.",
+id: "Use baku yet warm Bahasa Indonesia and the vocabulary of Indonesian Protestant/Evangelical churches (Allah, Tuhan, Tuhan Yesus, Roh Kudus, Injil, firman Tuhan, anugerah). When you quote Scripture, follow the wording of the Alkitab Yang Terbuka (AYT) / Terjemahan Baru and name books as in AYT (e.g. Yohanes 3:16, Kisah Para Rasul).",
+ceb: "Use standard modern Cebuano (Binisaya / Sinugboanon, Latin script) — not Tagalog or Filipino, and avoid heavy Taglish. Address the reader respectfully as kamo/ninyo. When you quote Scripture, quote it in Cebuano in the style of the common Cebuano Bible and name books as in it (e.g. Juan 3:16, Mga Salmo); use Dios, Ginoo, Jesu-Cristo, Balaang Espiritu, Maayong Balita in the usual Cebuano church vocabulary. Be respectful to readers of every background and never disparage another faith or denomination."
+};
+function xzDir(l) {
+var n = XZ_LN[l];
+return '\n\n[Language] Write your entire reply in natural, warm, elegant ' + n + ' (the reader reads ' + n + '; do not answer in English or Chinese unless the user explicitly asks). Wherever this prompt mentions the reader\'s language, script or Chinese/English wording, it means ' + n + '. Keep Xiaozhi (小智) as the name of the companion. ' + XZ_SC[l] + ' Render the 321 terms in ' + n + ' consistently: old self (self-centered) vs new self (selfless, "no self" / 無己); let Jesus reign. Your reply will be read aloud: no tables and no Markdown symbols. When unsure of the exact wording of a verse, give only the reference rather than risk misquoting.';
+}
 function seekerSys() {
 var b = T('xzSys'), t = TOOLS[L()], bg = '';
 if (t && S.bg) for (var i = 0; i < t.faithbg.length; i++) if (t.faithbg[i].id === S.bg) bg = t.faithbg[i].p;
 var n = nextLesson(), where = n ? T('xzWhere', wkLabel(n.w), T('wt' + n.w)) : '';
-return b + '\n\n' + T('xzPickRule') + '\n\n' + (isSeeker() ? T('xzRoleSeeker') : T('xzRoleGuide')) + (bg && isSeeker() ? '\n' + bg : '') + (where && isSeeker() ? '\n' + where : '') + (XZ.ctx ? '\n\n' + XZ.ctx : '');
+return b + (NL[L()] ? xzDir(L()) : '') + '\n\n' + T('xzPickRule') + '\n\n' + (isSeeker() ? T('xzRoleSeeker') : T('xzRoleGuide')) + (bg && isSeeker() ? '\n' + bg : '') + (where && isSeeker() ? '\n' + where : '') + (XZ.ctx ? '\n\n' + XZ.ctx : '');
 }
 /* ── 首頁：國度321空中團契・下一堂聚會（倒數、一鍵加入 Zoom）＋聚會時間與奉獻支持 ── */
 var MEET_T = 0;
@@ -1062,7 +1093,7 @@ if (f && f.previousElementSibling !== g) g.parentNode.insertBefore(f, g.nextSibl
 }
 function meetFill(tries) {
 var el = $('#meetHome'); if (!el) return;
-if (!(window.GX && GX._intro && window.GXA && (!GXA.lang || GXA.lang === L()))) { if (tries < 40) setTimeout(function () { meetFill(tries + 1); }, 250); return; }
+if (!(window.GX && GX._intro && window.GXA && (!GXA.lang || GXA.lang === LX()))) { if (tries < 40) setTimeout(function () { meetFill(tries + 1); }, 250); return; }
 var h = ''; try { h = GX._intro(); } catch (e) { h = ''; }
 if (L() === 'zs' && window.GXA && GXA.toSC) { try { h = GXA.toSC(h); } catch (e) { } }
 el.innerHTML = h;
@@ -1134,7 +1165,7 @@ var CR_SUB = { qa: 'qac', walk: 'walk' };
 var CR_CH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 var CR_JOIN = (location.search.match(/[?&]join=([A-Za-z0-9]{6})/) || [])[1] || '';
 if (CR_JOIN) {
-if (!S.role) { S.lang = S.lang || (/^zh-(CN|SG)|Hans/i.test(navigator.language || '') ? 'zs' : (/^zh/i.test(navigator.language || '') ? 'zh' : 'en')); S.role = 'seeker'; S.start = today(); if (!S.ms.m1) S.ms.m1 = now(); save(); }
+if (!S.role) { S.lang = S.lang || detLang(); S.role = 'seeker'; S.start = today(); if (!S.ms.m1) S.ms.m1 = now(); save(); }
 try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { }
 window.addEventListener('load', function () { setTimeout(function () { crJoin(CR_JOIN); }, 400); });
 }
@@ -1300,12 +1331,12 @@ SAGE321.pick(s);
 }, true);
 
 var PEXELS_KEY = 'ofCQ7i2mqaEddrACvvmzdgfrpZ90Z8gVOI9D6vYVf7uxWXCCtzQbj9yR';
-function isEN() { return L() === 'en'; }
+function isEN() { return LX() === 'en'; }
 function isZS() { return L() === 'zs'; }
 function trim(s) { return String(s || '').replace(/^\s+|\s+$/g, ''); }
 function qa(sel, root) { return $$(sel, root); }
 function eachA(a, f) { for (var i = 0; i < a.length; i++) f(a[i], i); }
-function Q(s) { return isEN() ? '“' + s + '”' : '「' + s + '」'; }
+function Q(s) { return isW() ? '“' + s + '”' : '「' + s + '」'; }
 function ajax(method, url, body, type, cb, headers) {
 var x = new XMLHttpRequest();
 try { x.open(method, url, true); } catch (e) { cb(0, null); return; }
@@ -1324,8 +1355,8 @@ var PAR_L = [['zh', '繁', 'zh-Hant'], ['zs', '简', 'zh-Hans'], ['en', 'EN', 'e
 /* cs1109 中英並讀：S.par 與全系列共用的 localStorage cpar321（'1'／''）同步——開 App 時依 cpar321 開關，之後只有使用者在本 App 改動並讀時才寫回 cpar321（不因只是看過而覆蓋別的 App 的設定） */
 var CPAR_A=0,CPAR_W=null;
 function cparDef(){return L()==='en'?'zh':'en';}
-function parOn(){var g=S&&S.par&&S.par!==L()?S.par:'';try{var c=localStorage.getItem('cpar321');if(!CPAR_A&&S){CPAR_A=1;if(c==='1'&&!g){S.par=cparDef();save();g=S.par;}else if(c===''&&g){S.par='';save();g='';}CPAR_W=g?'1':'';}else if(CPAR_A){var w=g?'1':'';if(w!==CPAR_W){CPAR_W=w;localStorage.setItem('cpar321',w);}}}catch(e){}return g;}
-function cparBar(){var g=parOn(),l=L(),t=l==='en'?['Chinese parallel','On','Off']:l==='zs'?['中英并读','开','关']:l==='ko'?['영어 병행 읽기','켬','끔']:['中英並讀','開','關'];return '<div class="cparbar"><button class="cparbtn'+(g?' on':'')+'" onclick="cparTog()" aria-pressed="'+(g?'true':'false')+'">🌐 '+t[0]+(l==='en'||l==='ko'?': ':'：')+(g?t[1]:t[2])+'</button></div>';}
+function parOn(){if(NL[L()])return '';var g=S&&S.par&&S.par!==L()?S.par:'';try{var c=localStorage.getItem('cpar321');if(!CPAR_A&&S){CPAR_A=1;if(c==='1'&&!g){S.par=cparDef();save();g=S.par;}else if(c===''&&g){S.par='';save();g='';}CPAR_W=g?'1':'';}else if(CPAR_A){var w=g?'1':'';if(w!==CPAR_W){CPAR_W=w;localStorage.setItem('cpar321',w);}}}catch(e){}return g;}
+function cparBar(){if(NL[L()])return '';var g=parOn(),l=L(),t=l==='en'?['Chinese parallel','On','Off']:l==='zs'?['中英并读','开','关']:l==='ko'?['영어 병행 읽기','켬','끔']:['中英並讀','開','關'];return '<div class="cparbar"><button class="cparbtn'+(g?' on':'')+'" onclick="cparTog()" aria-pressed="'+(g?'true':'false')+'">🌐 '+t[0]+(l==='en'||l==='ko'?': ':'：')+(g?t[1]:t[2])+'</button></div>';}
 window.XZPAR_HOST = { on: function () { return parOn(); } };
 function parLang() { var g = parOn(), r = 'en'; eachA(PAR_L, function (x) { if (x[0] === g) r = x[2]; }); return r; }
 function parSplit(t) { t = String(t == null ? '' : t); var g = parOn(), out = [], m, re;
@@ -1346,16 +1377,16 @@ function ilv(text, pt) { text = String(text == null ? '' : text); if (!pt || !pa
 function PBt(t) { if (!t || !parOn()) return ''; return '<div class="par pt" lang="' + parLang() + '">' + esc(t) + '</div>'; }
 function parGroups(arr, ptxt) { if (!ptxt || !parOn()) return null; var pp = String(ptxt).split(/\n\s*\n/), r = arr.length === pp.length ? pp : alignS(arr, pp); return r; }
 function getParWeek(w, cb) { var g = parOn(); if (!g) return cb(null); loadStageL(g, stageOf(w), function (m) { cb(m ? m[w] : null); }); }
-function parBtn() { var g = parOn(), lb = '⇄'; eachA(PAR_L, function (x) { if (x[0] === g) lb = x[1]; }); return '<button class="ib' + (g ? ' on' : '') + '" data-act="partog" aria-label="parallel" style="font-size:15px;font-weight:700">' + lb + '</button>'; }
+function parBtn() { if (NL[L()]) return ''; var g = parOn(), lb = '⇄'; eachA(PAR_L, function (x) { if (x[0] === g) lb = x[1]; }); return '<button class="ib' + (g ? ' on' : '') + '" data-act="partog" aria-label="parallel" style="font-size:15px;font-weight:700">' + lb + '</button>'; }
 /* cs1109：另一語言的工具資料（行動卡、問答…）給並讀用 */
 function toolsAlt(cb) { var g = parOn(); if (!g) return cb(null); if (TOOLS[g]) return cb(TOOLS[g]); getJSON(['t-' + g + '.json', 'content/t-' + g + '.json'], function (j) { TOOLS[g] = j; cb(j); }, function () { cb(null); }); }
 function cparParas(n, alt) { var out = []; for (var i = 0; i < n; i++) out.push(null); if (!alt) return out; var a = String(alt).split(/\n\s*\n/); if (a.length === n) return a; for (var j = 0; j < a.length; j++) { var k = Math.min(n - 1, Math.floor(j * n / a.length)); out[k] = out[k] ? out[k] + ' ' + a[j] : a[j]; } return out; }
-function cparTog() { S.par = parOn() ? '' : cparDef(); save(); var py = window.pageYOffset || document.body.scrollTop || 0; render(); setTimeout(function () { window.scrollTo(0, py); }, 300); }
+function cparTog() { if (NL[L()]) return; S.par = parOn() ? '' : cparDef(); save(); var py = window.pageYOffset || document.body.scrollTop || 0; render(); setTimeout(function () { window.scrollTo(0, py); }, 300); }
 
 var SENT_END_ZH = '。！？', CLOSERS = '」』）〕”’';
 function splitS(text) {
 text = String(text || ''); var out = [], cur = '', i;
-if (isEN()) {
+if (isW()) {
 var re = /[^.!?]*[.!?]+["'”’\)\]]*(\s+|$)/g, m, last = 0;
 while ((m = re.exec(text)) !== null) { if (trim(m[0])) out.push(m[0]); last = re.lastIndex; if (re.lastIndex === m.index) re.lastIndex++; }
 if (last < text.length && trim(text.slice(last))) out.push(text.slice(last)); return out.length ? out : [text];
@@ -1392,7 +1423,7 @@ return head + ch + ':' + v1 + (v2 > v1 ? '–' + v2 : '');
 }
 return rf;
 }
-function hlText(els) { var t = ''; eachA(els, function (e) { t += e.textContent + (isEN() ? ' ' : ''); }); return trim(t.replace(/\s+/g, ' ')); }
+function hlText(els) { var t = ''; eachA(els, function (e) { t += e.textContent + (isW() ? ' ' : ''); }); return trim(t.replace(/\s+/g, ' ')); }
 function spanApply(list, el, h, n) { var i = list.indexOf(el); if (i < 0) return h; n = Math.max(1, Math.min(n, list.length - i)); var part = list.slice(i, i + n); h.sp = n; h.t = hlText(part); h.ref = hlRef(part); return h; }
 function onSentTap(el) {
 XZHL.root = xzInPanel(el);
@@ -1491,6 +1522,7 @@ var BK_ZH = '亞:撒迦利亞書|代上:歷代志上|代下:歷代志下|以弗�
 var BKM = {};
 function bookMap() { var k = isZS() ? 'zs' : 'zh'; if (BKM[k]) return BKM[k]; var m = {}; eachA((k === 'zs' ? T('bkzs') : BK_ZH).split('|'), function (p) { var a = p.split(':'); m[a[0]] = a[1] || a[0]; }); return (BKM[k] = m); }
 function ttsRef(x) {
+if (NL[L()]) return String(x || '');
 return String(x || '').replace(/([^\s\d:：，。、；（）「」！？]{1,12}|[1-3]?\s?[A-Z][a-z]+\.?(?: of [A-Z][a-z]+)?)\s?(\d+)[:：](\d+)(?:\s*[–\-~～至]\s*(\d+))?/g, function (m, bk, c, v, v2) {
 if (isEN()) return bk.replace(/\.$/, '') + ' chapter ' + c + (v2 ? ' verses ' + v + ' to ' + v2 : ' verse ' + v);
 var mp = bookMap(), pre = null, full = '';
@@ -1506,7 +1538,7 @@ function dropRefParens(x) { return x.replace(/([，,]?\s*(?:參|参|見|见|see|
 function ttsPrep(s) {
 var x = dropRefParens(String(s || '')).replace(/〔[^〕]*〕/g, '').replace(/\[[^\]]*\]/g, '').replace(EMOJI_RE, '');
 x = ttsRef(x);
-if (isEN()) return trim(x.replace(/[*#>`_~|]/g, '').replace(/\s+/g, ' ').replace(/\s+([.,;:!?])/g, '$1'));
+if (isEN() || NL[L()]) return trim(x.replace(/[*#>`_~|]/g, '').replace(/\s+/g, ' ').replace(/\s+([.,;:!?])/g, '$1'));
 x = x.replace(/[「」『』（）()〔〕\[\]《》〈〉*#>`_~|]/g, '').replace(/[—－]{1,2}/g, '，').replace(/321/g, '三二一').replace(/920/g, '九二零').replace(/235/g, '二三五');
 eachA(TTS_FIX, function (f) { x = x.replace(f[0], f[1]); }); return trim(x.replace(/[ \t]{2,}/g, ' '));
 }
@@ -1534,18 +1566,18 @@ function secOf(e) { var n = e; while (n && n !== document) { if (n.className && 
 function secLead(sec) {
 var say = sec && sec.getAttribute && sec.getAttribute('data-say'); if (say && !/^say_/.test(say)) return say;
 var l = sec && sec.querySelector && sec.querySelector('.lbl'); if (!l) return ''; var sp = l.querySelectorAll('span:not(.k)'), t = trim((sp.length ? sp[sp.length - 1].textContent : l.textContent).replace(/🔊.*$/, '').replace(EMOJI_RE, '')); if (!t) return '';
-if (/想更多|延伸|多想|再想|深思|Think (more|further)|Going deeper/i.test(t)) return isEN() ? 'If you want to think further, consider this. ' : '如果想更多一點，可以這樣想。';
-if (/禱告|祷告|Pray/i.test(t)) return isEN() ? 'Let us pray together. ' : '讓我們一起禱告。';
-return isEN() ? 'Next: ' + t + '. ' : '接下來是「' + t + '」。';
+if (/想更多|延伸|多想|再想|深思|Think (more|further)|Going deeper/i.test(t)) return NL[L()] ? T('ttsThink') : isEN() ? 'If you want to think further, consider this. ' : '如果想更多一點，可以這樣想。';
+if (/禱告|祷告|Pray/i.test(t)) return NL[L()] ? T('ttsPray') : isEN() ? 'Let us pray together. ' : '讓我們一起禱告。';
+return NL[L()] ? T('ttsNext', t) : isEN() ? 'Next: ' + t + '. ' : '接下來是「' + t + '」。';
 }
 function buildQueue(root, fromTop) {
 var els = sentList(root), from = 0, lastSec = null;
 if (!fromTop) for (var i = 0; i < els.length; i++) { if (els[i].getBoundingClientRect().bottom > 60) { from = i; break; } }
-els = els.slice(from); var items = [], cur = { text: '', segs: [], lens: [], at: -1 }, MAX = isEN() ? 320 : 130;
+els = els.slice(from); var items = [], cur = { text: '', segs: [], lens: [], at: -1 }, MAX = isW() ? 320 : 130;
 eachA(els, function (e) {
 var sc = secOf(e), lead = (sc && sc !== lastSec) ? secLead(sc) : ''; lastSec = sc;
 var t = e.textContent; if ((lead || cur.text.length + t.length > MAX) && cur.text) { items.push(cur); cur = { text: '', segs: [], lens: [], at: -1 }; }
-cur.text += lead + t + (isEN() ? ' ' : ''); cur.segs.push(e); cur.lens.push(ttsWeight(ttsPrep(lead + t)));
+cur.text += lead + t + (isW() ? ' ' : ''); cur.segs.push(e); cur.lens.push(ttsWeight(ttsPrep(lead + t)));
 });
 if (cur.text) items.push(cur); var out = []; eachA(items, function (it) { if (ttsPrep(it.text)) out.push(it); }); return out;
 }
@@ -1581,7 +1613,7 @@ var p = a.play(); if (p && p['catch']) p['catch'](function () { if (spk.on && !s
 };
 if (spk.cache[i] === undefined) ttsPrefetch(i, go2); else if (spk.cache[i] === 0) { var w = setInterval(function () { if (spk.cache[i] !== 0 || !spk.on) { clearInterval(w); go2(); } }, 120); } else go2();
 }
-function nativeLang() { return isEN() ? 'en-US' : (isZS() ? 'zh-CN' : 'zh-TW'); }
+function nativeLang() { return ulang(); }
 function ttsNativeFrom(i) {
 if (!('speechSynthesis' in window)) { toast(T('ttsErr')); stopAll(); return; }
 if (!spk.native) { spk.native = true; if (S.set.human) toast(T('ttsFallback') + (ttsLastErr ? '（' + ttsLastErr + '）' : '')); }
@@ -1668,9 +1700,9 @@ ttsFetch=function(text,cb,tries,quick){
 };
 function rfBegin(){RF.down=0;RF.firstQ=true;RF.failing=false;}
 /* 標亮權重：標點停頓也算時間，標亮才不會越念越偏 */
-function ttsWeight(p){var zh=!isEN(),cps=zh?4.6:14,m1=p.match(/[，、；：,;:]/g),m2=p.match(/[。！？.!?]/g);return Math.max(1,p.length+(m1?m1.length:0)*.14*cps+(m2?m2.length:0)*.26*cps);}
+function ttsWeight(p){var zh=!isW(),cps=zh?4.6:14,m1=p.match(/[，、；：,;:]/g),m2=p.match(/[。！？.!?]/g);return Math.max(1,p.length+(m1?m1.length:0)*.14*cps+(m2?m2.length:0)*.26*cps);}
 function ttsSplitText(s,max){
-  s=String(s||'');max=max||(isEN()?600:250);var sents=s.match(/[^。！？!?\n.]*[。！？!?.]+["'」』”）)]*|[^。！？!?\n.]+$/g)||[s],out=[],cur='',i;
+  s=String(s||'');max=max||(isW()?600:250);var sents=s.match(/[^。！？!?\n.]*[。！？!?.]+["'」』”）)]*|[^。！？!?\n.]+$/g)||[s],out=[],cur='',i;
   for(i=0;i<sents.length;i++){var x=sents[i];
     while(x.length>max){if(cur){out.push(cur);cur='';}out.push(x.slice(0,max));x=x.slice(max);}
     if(cur.length+x.length>max&&cur){out.push(cur);cur='';}cur+=x;}
@@ -1814,7 +1846,7 @@ function sysPrompt() { return xzSystem() + T('xzFormat'); }
 function xzSystem() { return seekerSys(); }
 function extractReply(d) { if (!d) return ''; if (typeof d === 'string') return d; var t = ''; if (d.content && d.content.length) { for (var i = 0; i < d.content.length; i++) if (d.content[i].type === 'text' || d.content[i].text) t += d.content[i].text || ''; if (t) return t; } return d.reply || d.text || d.message || (d.choices && d.choices[0] && d.choices[0].message ? d.choices[0].message.content : '') || ''; }
 function isFav(t) { for (var i = 0; i < S.fav.length; i++) if (S.fav[i].text === t) return true; return false; }
-function msgLong(m) { return m && m.role !== 'user' && mdStrip(m.text || '').length > (isEN() ? 420 : 200); }
+function msgLong(m) { return m && m.role !== 'user' && mdStrip(m.text || '').length > (isW() ? 420 : 200); }
 function foldOld() { for (var k = 0; k < S.chat.length - 1; k++) if (msgLong(S.chat[k])) S.chat[k].fold = true; }
 function msgFold(i, keep) {
 var m = S.chat[i]; if (!m) return; m.fold = !m.fold; save();
@@ -1892,9 +1924,9 @@ var nl = /^(#|>|-|\*|\d+[.、]|\|)/.test(trim(b)) && !/\n$/.test(a);
 return a + (nl ? '\n\n' : '') + b;
 }
 function cardText(md) {
-var LIM = isEN() ? 300 : 140, raw = String(md || ''), m = raw.match(/^> ?(.+)$/m);
+var LIM = isW() ? 300 : 140, raw = String(md || ''), m = raw.match(/^> ?(.+)$/m);
 if (m) { var q = mdStrip(m[1]); if (q.length >= 12 && q.length <= LIM + 60) return q; }
-var lines = mdStrip(raw).split('\n'), body = []; eachA(lines, function (l) { if (trim(l) && !/^・/.test(trim(l))) body.push(trim(l)); }); var b = body.join(isEN() ? ' ' : '');
+var lines = mdStrip(raw).split('\n'), body = []; eachA(lines, function (l) { if (trim(l) && !/^・/.test(trim(l))) body.push(trim(l)); }); var b = body.join(isW() ? ' ' : '');
 if (b.length <= LIM) return b; var cut = b.slice(0, LIM), k = Math.max(cut.lastIndexOf('。'), cut.lastIndexOf('！'), cut.lastIndexOf('. ')); return (k > 40 ? cut.slice(0, k + 1) : cut) + '…';
 }
 function msgShare(m) { var src = m.src, head = src ? Q(src.t) + '\n—— ' + src.ref + '\n\n' : ''; shareText(head + mdStrip(m.text) + '\n\n—— ' + T('fellowshipName')); }
@@ -1915,14 +1947,14 @@ var CARD_BORDERS = ['classic', 'corner', 'inline', 'dots', 'ornate', 'none'];
 var CARD_FS = [[0.9, 'cfs0'], [1, 'cfs1'], [1.2, 'cfs2'], [1.45, 'cfs3'], [1.7, 'cfs4']];
 var studio = null, photoImg = null, photoBy = '', cardImg = null;
 var NO_START = '，。、；：？！）」』】》〉·…—％', NO_END = '（「『【《〈';
-function cardSerif() { return isZS() ? '"Noto Serif SC","Songti SC","STSong","SimSun",Georgia,serif' : (isEN() ? 'Georgia,"Times New Roman",serif' : '"Noto Serif TC","Songti TC","PMingLiU",Georgia,serif'); }
-function cardSans() { return isZS() ? '"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif' : (isEN() ? '-apple-system,"Segoe UI",Roboto,Arial,sans-serif' : '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif'); }
+function cardSerif() { if (L() === 'ko') return '"Noto Serif KR","Nanum Myeongjo","Apple SD Gothic Neo",Georgia,serif'; if (L() === 'ja') return '"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif'; return isZS() ? '"Noto Serif SC","Songti SC","STSong","SimSun",Georgia,serif' : (isEN() ? 'Georgia,"Times New Roman",serif' : '"Noto Serif TC","Songti TC","PMingLiU",Georgia,serif'); }
+function cardSans() { if (L() === 'ko') return '"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif'; if (L() === 'ja') return '"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif'; return isZS() ? '"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif' : (isEN() ? '-apple-system,"Segoe UI",Roboto,Arial,sans-serif' : '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif'); }
 function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 function wrapText(ctx, text, maxW) {
 var out = [];
 eachA(String(text || '').split('\n'), function (par) {
 if (!par) { out.push(''); return; } var line = '';
-if (isEN()) { eachA(par.split(/\s+/), function (w) { if (!w) return; var pr = line ? line + ' ' + w : w; if (ctx.measureText(pr).width > maxW && line) { out.push(line); line = w; } else line = pr; }); out.push(line); return; }
+if (isW()) { eachA(par.split(/\s+/), function (w) { if (!w) return; var pr = line ? line + ' ' + w : w; if (ctx.measureText(pr).width > maxW && line) { out.push(line); line = w; } else line = pr; }); out.push(line); return; }
 for (var i = 0; i < par.length; i++) {
 var ch = par.charAt(i);
 if (ctx.measureText(line + ch).width > maxW && line) {
@@ -1977,11 +2009,11 @@ eachA([[W / 2 - gw / 2 - 28 * F, -1], [W / 2 + gw / 2 + 28 * F, 1]], function (a
 var toName = trim(S.card.to);
 if (toName) { var ts2 = Math.round(40 * F * FB); ctx.fillStyle = Tp.ink; while (ts2 > Math.round(22 * F * FB)) { ctx.font = '600 ' + ts2 + 'px ' + serif; if (ctx.measureText(toName).width <= iw) break; ts2 -= Math.round(2 * F); } ctx.font = '600 ' + ts2 + 'px ' + serif; ctx.fillText(toName, W / 2, grpY + Math.round(80 * F)); }
 var botRoom0 = pad + Math.round(40 * F) + Math.round(30 * F * FB), topRoom = grpY + Math.round((toName ? 120 : 46) * F), botRoom = botRoom0, room = H - topRoom - botRoom;
-var raw = trim(String(c.t || '').replace(/\s+/g, isEN() ? ' ' : '')).replace(/[，、；：,;]+$/, '');
-var verse = isEN() ? ((/^[“"']/.test(raw) ? '' : '“') + raw + (/[”"']$/.test(raw) ? '' : '”')) : ((/^[「『]/.test(raw) ? '' : '「') + raw + (/[」』]$/.test(raw) ? '' : '」'));
+var raw = trim(String(c.t || '').replace(/\s+/g, isW() ? ' ' : '')).replace(/[，、；：,;]+$/, '');
+var verse = isW() ? ((/^[“"']/.test(raw) ? '' : '“') + raw + (/[”"']$/.test(raw) ? '' : '”')) : ((/^[「『]/.test(raw) ? '' : '「') + raw + (/[」』]$/.test(raw) ? '' : '」'));
 if (c.plain) verse = raw;
 var note = trim(c.n || ''), vs = Math.round(58 * F * FB), vl;
-while (true) { ctx.font = '600 ' + vs + 'px ' + serif; vl = wrapText(ctx, verse, iw); if (vl.length <= (isEN() ? 9 : 7) || vs <= Math.round(28 * F)) break; vs -= Math.round(3 * F); }
+while (true) { ctx.font = '600 ' + vs + 'px ' + serif; vl = wrapText(ctx, verse, iw); if (vl.length <= (isW() ? 9 : 7) || vs <= Math.round(28 * F)) break; vs -= Math.round(3 * F); }
 var fixed = vs * .9 + vl.length * vs * 1.52 + Math.round(64 * F) + (note ? Math.round(86 * F) : 0), ns = Math.round(38 * F * FB), nl = [];
 if (note) { while (true) { ctx.font = ns + 'px ' + sans; nl = wrapText(ctx, note, iw); if (fixed + nl.length * ns * 1.76 <= room || ns <= Math.round(21 * F)) break; ns -= Math.round(2 * F); } }
 var total = fixed + (note ? nl.length * ns * 1.76 : 0), y = topRoom + Math.max(0, (room - total) / 2);
@@ -2113,7 +2145,7 @@ else if (a === 'mkcard') { var mc = window.CARDSRC && CARDSRC[n.getAttribute('da
 }, false);
 window.onerror = function (m, src, line) { try { var t = $('#toast'); if (t) { t.textContent = 'Error: ' + m + ' @' + line; t.className = 'toast on'; } } catch (e) { } };
 (function boot() {
-var bl = S.lang || (/^zh-(CN|SG)|Hans/i.test(navigator.language || '') ? 'zs' : (/^zh/i.test(navigator.language || '') ? 'zh' : 'en'));
+var bl = S.lang || detLang();
 loadPack(bl, function () { render(); setTimeout(function () { var sc = document.createElement('script'); sc.src = 'more.js?v=' + APPVER; document.body.appendChild(sc); }, 30); });
 initUpdate();
 window.addEventListener('popstate', function () { if (R.page) back(); });
@@ -2123,7 +2155,7 @@ window.addEventListener('popstate', function () { if (R.page) back(); });
 
 /* ═══ GXA 接上 321慕道生活——全域函式，直接換掉 ═══ */
 (function () {
-  var EN = function () { return L() === 'en'; };
+  var EN = function () { return LX() === 'en'; };
   var FMT_ZH = '\n\n回答格式：用二到四個簡短的小標題（以「## 」開頭）分段，每段二到四句；全篇最重要的一句用「> 」開頭單獨成一行（只標一句），這一句會被做成美圖；關鍵字詞可用 **粗體**；列舉時用「- 」條列；只有對照時才用 markdown 表格；不要用程式碼區塊、表情符號或唸不出來的裝飾符號。';
   var FMT_EN = '\n\nAnswer format: use two to four short headings (starting with "## ") with two to four sentences each; put the single most important sentence on its own line starting with "> " (only one) — it becomes a shareable picture; you may bold key words; use "- " for lists; use a markdown table only when comparing; no code blocks, emoji or decorative symbols.';
   function fmt() {
@@ -2170,7 +2202,7 @@ window.addEventListener('popstate', function () { if (R.page) back(); });
     get name() { return T('appName'); },
     get nameEn() { return (I18N.en && I18N.en.appName) || T('appName'); },
     slug: (location.pathname.split('/').filter(Boolean)[0] || KEY || 'life321'),
-    lang: function () { return L(); },
+    lang: function () { return LX(); },
     svc: function () { return { xz: SVC.xz || SVC.chat || 'https://xiaozhi-proxy.spch321.workers.dev' }; },
     lessons: function () { gxList = lessons(); return gxList; },
     current: function () {
@@ -2318,7 +2350,7 @@ window.addEventListener('popstate', function () { if (R.page) back(); });
 <script id="XZ2I">
 /* XZ2 · 小智最新功能共用套件（-xz1103）：回答長度五段、讀者資料、慕道友信仰背景、設定頁區塊、滿版小智頁摘要列 */
 XZ2.init({
-  lang: function () { try { return L(); } catch (e) { return 'zh'; } },
+  lang: function () { try { return LX(); } catch (e) { return 'zh'; } },
   app: 'gxa', pfx: 'xz321-' + ((location.pathname.split('/').filter(Boolean)[0]) || 'app') + '-', ownAud: true,
   aud: { get: function () { try { return GXA.S.set.aud || 'adult'; } catch (e) { return 'adult'; } }, set: function (k) { try { GXA.S.set.aud = k; GXA.save(); } catch (e) {} } },
   legacyLen: function () { try { return GXA.S.set.alen; } catch (e) { return ''; } },
@@ -7252,7 +7284,7 @@ body:has(#gxaroot .gxz.on) .xz-fab,body:has(#gxaroot .gxz.on) #fab,body:has(#gxa
         worker: SVC.xz, model: SVC.model, sendModel: !!SVC.sendModel, maxTokens: SVC.maxTokens || 1000,
         name: T('小智', 'Xiaozhi'), tagline: T('陪讀 · 解經 · 禱告', 'Read · Reflect · Pray'),
         sysExtra: () => GX.sysExtra(), followups: () => GX.followups(), controls: () => GX.ctl(),
-        crisis: (q) => (/自殺|自杀|輕生|轻生|不想活|想死|結束生命|结束生命|了結自己|了结自己|活不下去|傷害自己|伤害自己|割腕|跳樓|跳楼|suicid|kill myself|end my life|want to die|self[- ]?harm|hurt myself/i.test(String(q || ''))) ? (LANG === 'en' ? '💛 **You are not alone.** I hear you, and I am glad you said it.\n\nIf you are thinking about hurting yourself or feel you cannot go on, please reach out to someone right now: your local emergency number or crisis line, and a pastor, family member or friend you trust.\n\nGod is with you and cares for you. I am here too — say whatever you need.' : (LANG === 'zs' ? '💛 **你现在不是一个人。** 我听见你了，谢谢你愿意说出来。\n\n如果你有伤害自己的念头，或觉得撑不下去，请现在就找一个人陪你：联系你所在地的紧急服务或心理援助热线，并打给身边信任的牧者、家人或朋友。\n\n神与你同在，祂看顾你。我也会在这里陪你，你想说什么都可以。' : '💛 **你現在不是一個人。** 我聽見你了，謝謝你願意說出來。\n\n如果你有傷害自己的念頭，或覺得撐不下去，請現在就找一個人陪你：\n\n- 緊急危險：**119**（救護）／**110**（警察）\n- 24 小時安心專線：**1925**（依舊愛我）\n- 生命線：**1995**\n- 張老師：**1980**\n- 身邊信任的牧者、家人或朋友，請現在就打給他\n\n神與你同在，祂看顧你。我也會在這裡陪你，你想說什麼都可以。')) : '',
+        crisis: (q) => (/自殺|自杀|輕生|轻生|不想活|想死|結束生命|结束生命|了結自己|了结自己|活不下去|傷害自己|伤害自己|割腕|跳樓|跳楼|suicid|kill myself|end my life|want to die|self[- ]?harm|hurt myself|자살|죽고 ?싶|자해|목숨을 끊|死にたい|消えたい|自傷|リストカット|命を絶|bunuh diri|ingin mati|mengakhiri hidup|menyakiti diri|pagpakamatay|mamatay na|gusto nakong mamatay|dili na ko gusto mabuhi|manakit sa akong kaugalingon/i.test(String(q || ''))) ? (LANG === 'en' ? '💛 **You are not alone.** I hear you, and I am glad you said it.\n\nIf you are thinking about hurting yourself or feel you cannot go on, please reach out to someone right now: your local emergency number or crisis line, and a pastor, family member or friend you trust.\n\nGod is with you and cares for you. I am here too — say whatever you need.' : (LANG === 'zs' ? '💛 **你现在不是一个人。** 我听见你了，谢谢你愿意说出来。\n\n如果你有伤害自己的念头，或觉得撑不下去，请现在就找一个人陪你：联系你所在地的紧急服务或心理援助热线，并打给身边信任的牧者、家人或朋友。\n\n神与你同在，祂看顾你。我也会在这里陪你，你想说什么都可以。' : '💛 **你現在不是一個人。** 我聽見你了，謝謝你願意說出來。\n\n如果你有傷害自己的念頭，或覺得撐不下去，請現在就找一個人陪你：\n\n- 緊急危險：**119**（救護）／**110**（警察）\n- 24 小時安心專線：**1925**（依舊愛我）\n- 生命線：**1995**\n- 張老師：**1980**\n- 身邊信任的牧者、家人或朋友，請現在就打給他\n\n神與你同在，祂看顧你。我也會在這裡陪你，你想說什麼都可以。')) : '',
         maxTokens: () => XZ2.maxTokens(), onSend: () => XZ2.collapse(),
         onCard: (t, q) => GXS.fromAnswer(t, q),
         onShare: (t, q) => GX.shareText(GX.sc((q ? q + '\n\n' : '') + SAGE321.plainOf(t) + '\n\n—— ' + GX.FELLOW + '\n' + GX.home())),
