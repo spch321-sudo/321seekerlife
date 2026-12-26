@@ -113,7 +113,7 @@ body.crOn .top{top:calc(40px + env(safe-area-inset-top));padding-top:10px}
 <div id="sheet" class="sheet" onclick="if(event.target===this)closeSheet()"><div class="in" id="sbody"></div></div>
 <div id="toast" class="toast"></div>
 <script>
-var APPVER = '1.0.202611071030-ws3-fs1103-xz1103-au1103-xzm1103-rf1105h-par1-cs1109-ub1109-nv1109-lg1111-ml1130-w24-bq1218-st1205-pn1220-gn1220bc-bg1221h-sp1222-pn1222-xc1224';
+var APPVER = '1.0.202611071030-ws3-fs1103-xz1103-au1103-xzm1103-rf1105h-par1-cs1109-ub1109-nv1109-lg1111-ml1130-w24-bq1218-st1205-pn1220-gn1220bc-bg1221h-sp1222-pn1222-xc1224-sh1226';
 var KEY = 'sk321';
 var SVC = { xz: 'https://xiaozhi-proxy.spch321.workers.dev', tts: 'https://azure-tts.spch321.workers.dev', model: 'claude-sonnet-4-6' };
 var STAGES = [[1, 1, 4, 's1'], [2, 5, 8, 's2'], [3, 9, 12, 's3'], [4, 13, 16, 's4'], [5, 17, 20, 's5'], [6, 21, 24, 's6']];
@@ -2137,7 +2137,7 @@ function renderCard() { var sz = CARD_SIZES[S.card.size] || CARD_SIZES.t, cv = d
 function cardBlob(url) { var b = atob(url.split(',')[1]), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return new Blob([a], { type: 'image/png' }); }
 function isIOS() { return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
 function holdSave() { openHSheet('<div class="sheet-title">' + T('holdT') + '</div><div class="hl-tip">' + T('holdS') + '</div><div class="holdpv"><img src="' + cardImg + '" alt=""></div><div class="sheet-acts" style="margin-top:12px"><button class="btn" data-act="hclose">' + T('close') + '</button></div>'); }
-function shareFile() { var f; try { f = new File([cardBlob(cardImg)], '321-card.png', { type: 'image/png' }); } catch (e) { return false; } if (navigator.canShare && navigator.canShare({ files: [f] })) { var p = navigator.share({ files: [f], title: T('appName') }); if (p && p['catch']) p['catch'](function () { }); return true; } return false; }
+function shareFile() { var f; try { f = new File([cardBlob(cardImg)], '321-card.png', { type: 'image/png' }); } catch (e) { return false; } if (navigator.canShare && navigator.canShare({ files: [f] })) { var p = navigator.share({ files: [f] }); if (p && p['catch']) p['catch'](function () { }); return true; } return false; }
 function cardSave() { if (!cardImg) return; if (isIOS()) { if (!shareFile()) holdSave(); else toast(T('saveIOS')); return; } var a = document.createElement('a'); a.href = cardImg; a.download = '321-card-' + now() + '.png'; document.body.appendChild(a); a.click(); document.body.removeChild(a); toast(T('savedFile')); }
 function cardShare() { if (!cardImg) return; if (!shareFile()) cardSave(); }
 var px = { q: '', page: 1, items: [], busy: false, end: false };
@@ -6660,7 +6660,7 @@ function mx_strBytes(s){const a=new Uint8Array(s.length);for(let i=0;i<s.length;
     if (!b) return saveImg();
     const f = new File([b], fileBase() + cardExt(), { type: cardMime });
     if (navigator.canShare && navigator.canShare({ files: [f] })) {
-      try { await navigator.share({ files: [f], text: sc(verseText() + (item.ref ? '\n—— ' + item.ref : '')) }); return; }
+      try { await navigator.share({ files: [f] }); return; }
       catch (e) { if (e && e.name === 'AbortError') return; }
     }
     saveImg();
